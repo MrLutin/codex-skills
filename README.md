@@ -1,78 +1,71 @@
 # Codex Skills
 
-Collection privée de skills personnels pour Codex.
+Collection de compétences au format standard Agent Skills, utilisables par Codex, Claude et d'autres agents compatibles.
 
-| Skill | Usage |
+## Catalogue
+
+| Skill | Utilisation |
 | --- | --- |
+| [configure-nightwatch](skills/configure-nightwatch/SKILL.md) | Configurer Nightwatch, la collecte d'événements, l'échantillonnage et la rédaction des données sensibles. |
+| [deploying-to-cloud](skills/deploying-to-cloud/SKILL.md) | Déployer et gérer des applications et ressources Laravel Cloud. |
+| [fortify-development](skills/fortify-development/SKILL.md) | Développer l'authentification Laravel Fortify. |
+| [infer-conventions](skills/infer-conventions/SKILL.md) | Examiner les conventions d'un projet Laravel et les consigner. |
+| [laravel-best-practices](skills/laravel-best-practices/SKILL.md) | Appliquer les pratiques Laravel pour PHP, Eloquent, les routes et la sécurité. |
+| [livewire-development](skills/livewire-development/SKILL.md) | Créer et maintenir des interfaces Livewire. |
+| [tailwindcss-development](skills/tailwindcss-development/SKILL.md) | Concevoir des interfaces avec Tailwind CSS. |
+| [testing-best-practices](skills/testing-best-practices/SKILL.md) | Concevoir et réviser des tests Laravel. |
 | [web-architect](skills/web-architect/SKILL.md) | Concevoir et coder des interfaces web responsives avec ECC, après trois questions de configuration. |
 
-## Installation rapide
+Les fichiers SKILL.md suivent le format Agent Skills. Les outils peuvent utiliser des dossiers de découverte différents; l'installateur place chaque skill dans le dossier adapté.
 
-Il faut Python 3, Git, et un accès authentifié au dépôt privé.
+## Installation
 
-### macOS et Linux
+Le dépôt est public. Il faut Python 3 et Git; aucune connexion GitHub n'est requise.
 
-```bash
-git clone https://github.com/MrLutin/codex-skills.git
+### Installer pour Codex et Claude
+
+~~~bash
+git clone --depth 1 https://github.com/MrLutin/codex-skills.git
 cd codex-skills
 python3 install.py
-```
+~~~
 
-### Windows (PowerShell)
+Par défaut, l'installateur copie les skills dans les dossiers utilisateur de Codex et Claude. Pour n'installer que l'un des deux :
 
-```powershell
-git clone https://github.com/MrLutin/codex-skills.git
-cd codex-skills
-py -3 install.py
-```
+~~~bash
+python3 install.py --agent codex
+python3 install.py --agent claude
+~~~
 
-Si tu préfères, dans une conversation Codex, demande :
+### Installer dans un projet
 
-```text
-$skill-installer Installe MrLutin/codex-skills depuis skills/web-architect.
-```
+Cette option crée les dossiers .agents/skills et .claude/skills dans le projet :
 
-Le dépôt nécessite une session GitHub authentifiée. Le script installe les skills dans le dossier utilisateur `~/.agents/skills`, en conservant le chemin du skill déjà installé dans `$CODEX_HOME/skills` le cas échéant.
+~~~bash
+python3 install.py --project /chemin/du/projet
+~~~
 
-### ECC (dépendance obligatoire de web-architect)
+Pour conserver le dépôt applicatif sans copies de skills, utilise plutôt l'installation utilisateur ci-dessus.
 
-Sur les versions de Codex CLI qui prennent en charge les plugins natifs, exécute ces commandes si ECC n'est pas déjà installé :
+### Hermes et autres agents
 
-```bash
-codex plugin marketplace add affaan-m/ECC
-codex plugin add ecc@ecc
-codex plugin list --json
-```
+Les skills sont des dossiers portables contenant SKILL.md et leurs références. Pour un agent utilisant un autre dossier de découverte, installe-les vers son chemin officiel :
 
-Pour Codex Desktop, tu peux également installer ECC depuis le catalogue des plugins. Une fois ECC et web-architect disponibles, lance une nouvelle conversation et invoque le skill avec `$web-architect`.
+~~~bash
+python3 install.py --destination /chemin/vers/le-dossier-de-skills
+~~~
 
-## Environnement cloud et projet
+Consulte la documentation de l'agent pour déterminer ce chemin. L'installateur ne suppose pas un emplacement Hermes ou autre qui pourrait changer selon la version.
 
-Sur une VM, un Codespace ou un environnement Codex offrant un terminal avec accès GitHub, utilise les mêmes instructions. Installe les skills et ECC pendant la configuration de l'environnement, avant de lancer l'agent.
+### Mettre à jour
 
-Pour rendre les skills disponibles au niveau d'un projet précis, depuis la racine de ce projet :
+Dans le clone :
 
-```bash
-git clone https://github.com/MrLutin/codex-skills.git /tmp/codex-skills
-python3 /tmp/codex-skills/install.py --project .
-```
-
-Sur un environnement éphémère, ajoute ces opérations au script de configuration. Le clonage nécessite un accès en lecture au dépôt privé, par exemple une clé SSH déployée en lecture seule ou un secret GitHub géré par le fournisseur cloud. Ne mets pas de jeton dans le dépôt ni dans l'URL de clonage. Si le service cloud n'autorise pas l'installation d'ECC, le skill ne peut pas réaliser la phase de programmation.
-
-Les skills locaux du projet résident dans `.agents/skills`. AFFiNE est consulté si son connecteur est disponible dans l'environnement concerné.
-
-## Mise à jour
-
-Dans le clone du dépôt :
-
-```bash
+~~~bash
 git pull --ff-only
 python3 install.py --update
-```
+~~~
 
-Ajoute `--project /chemin/du/projet` si l'installation précédente était locale au projet. Sous Windows, remplace `python3` par `py -3`. Sans `--update`, le script protège une installation existante qui diffère du dépôt.
+Ajoute --agent codex, --agent claude, --project /chemin/du/projet ou --destination /chemin/vers/le-dossier pour cibler l'installation existante.
 
-## Références
-
-- [Documentation officielle des skills Codex](https://developers.openai.com/codex/skills)
-- [ECC — installation Codex](https://github.com/affaan-m/ECC#codex-app-and-cli)
+Sans --update, l'installateur protège toute installation existante dont les fichiers diffèrent de la source.
